@@ -1,0 +1,1602 @@
+/* =================================================================
+   style.css - Wikipedia Rabbit Hole
+   I based the look on Wikipedia's reading style: serif headings, a clean
+   sans-serif body, blue in-text links, and gray-bordered boxes. I wrote
+   all of these rules myself for this project (I don't load any Wikipedia
+   stylesheet). some articles bring their own little inline <style> tags
+   for infoboxes; those only apply inside the article (.mw-parser-output).
+   ================================================================= */
+
+:root {
+  /* main text color (near-black). */
+  --text: #202122;
+  /* secondary text color (gray). */
+  --text-muted: #54595d;
+  /* blue for links and the main button. */
+  --link: #3366cc;
+  /* lighter blue for links and buttons under the mouse. */
+  --link-hover: #447ff5;
+  /* gray for box borders. */
+  --border: #a2a9b1;
+  /* lighter gray for softer borders. */
+  --border-light: #c8ccd1;
+  /* page background (white). */
+  --bg: #ffffff;
+  /* very light gray for infoboxes, panels, and buttons. */
+  --bg-subtle: #f8f9fa;
+  /* light gray for table headers. */
+  --bg-header: #eaecf0;
+  /* green for wins and good hints. */
+  --success: #14866d;
+  /* pale green background for the victory banner and green hints. */
+  --success-bg: #d5fdf4;
+  /* orange-brown for give-ups and gold hints. */
+  --warning: #a66200;
+  /* pale orange background to go with it. */
+  --warning-bg: #fef6e7;
+  /* red for errors and the Give Up button. */
+  --error: #d73333;
+  /* pale red background (kept for error boxes). */
+  --error-bg: #fee7e6;
+
+  /* serif fonts for headings, like Wikipedia; the browser uses the first one installed. */
+  --font-serif: 'Linux Libertine', 'Georgia', 'Times', serif;
+  /* sans-serif fonts for body text: each computer's own system font first, then common fallbacks. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Lato, Helvetica, Arial, sans-serif;
+}
+
+/* BASE */
+* {
+  /* padding and borders count inside an element's width, so adding padding doesn't break layouts. */
+  box-sizing: border-box;
+}
+
+/* the <html> element (the very top of the page). */
+html {
+  /* lets the cursor layer cover the whole document, not just the first screen. */
+  position: relative;
+}
+
+/* the <body> element (everything visible). */
+body {
+  /* no space above or below; "auto" on the sides centers the page. */
+  margin: 0 auto;
+  /* wide enough for an article plus the side panel, centered on big screens. */
+  max-width: 1280px;
+  /* space inside the edges: 0 on top, 1.5rem on the sides, 3rem at the bottom (1rem = the base text size). */
+  padding: 0 1.5rem 3rem;
+  /* white page background. */
+  background-color: var(--bg);
+  /* near-black text. */
+  color: var(--text);
+  /* uses the sans-serif font list. */
+  font-family: var(--font-sans);
+  /* base text size (usually 16px). */
+  font-size: 1rem;
+  /* space between lines of text: 1.6 times the text size. */
+  line-height: 1.6;
+}
+
+/* every link. */
+a {
+  /* blue. */
+  color: var(--link);
+  /* no underline normally. */
+  text-decoration: none;
+}
+
+/* a link under the mouse (:hover means "while the mouse is over it"). */
+a:hover {
+  /* shows an underline. */
+  text-decoration: underline;
+}
+
+/* visible keyboard focus for links and buttons (accessibility); :focus-visible applies when using Tab, not the mouse.
+   this first selector covers links... */
+a:focus-visible,
+/* ...this one covers buttons... */
+button:focus-visible,
+/* ...and this one covers text boxes and radio buttons. */
+input:focus-visible {
+  /* a 2px solid blue outline around the focused element. */
+  outline: 2px solid var(--link);
+  /* with 2px of space between the element and the outline. */
+  outline-offset: 2px;
+}
+
+/* SITE HEADER */
+/* the header at the top (logo + name form). */
+.site-header {
+  /* flexbox: puts its children in a row. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* pushes the logo to the left and the form to the right. */
+  justify-content: space-between;
+  /* lets the form drop onto a new line on narrow screens. */
+  flex-wrap: wrap;
+  /* space between the logo and the form. */
+  gap: 1rem;
+  /* space above and below (none on the sides). */
+  padding: 1rem 0;
+}
+
+/* the logo area (rabbit + name + tagline). */
+.brand {
+  /* puts the rabbit and the text side by side. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* space between the rabbit and the text. */
+  gap: 0.6rem;
+}
+
+/* the rabbit emoji. */
+.brand-mark {
+  /* twice the normal text size. */
+  font-size: 2rem;
+  /* no extra space above or below it. */
+  line-height: 1;
+}
+
+/* serif wordmark in small capitals ("Rabbit Hole"). */
+.brand-name {
+  /* takes its own line (a span is normally inline). */
+  display: block;
+  /* serif font. */
+  font-family: var(--font-serif);
+  /* large text. */
+  font-size: 1.6rem;
+  /* lowercase letters drawn as small capital letters. */
+  font-variant: small-caps;
+  /* slightly more space between letters. */
+  letter-spacing: 0.04em;
+  /* tight line spacing. */
+  line-height: 1.1;
+}
+
+/* the tagline under the name. */
+.brand-tagline {
+  /* takes its own line. */
+  display: block;
+  /* serif font. */
+  font-family: var(--font-serif);
+  /* small text. */
+  font-size: 0.8rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* NAME FORM */
+/* the name form (# selects an element by its id). */
+#name-form {
+  /* puts the label, box, button, and error in a row. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* lets them wrap onto a new line. */
+  flex-wrap: wrap;
+  /* space between them. */
+  gap: 0.5rem;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+}
+
+/* the "Your name" label inside the form. */
+#name-form label {
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* the name text box. */
+#player-name {
+  /* lets the input shrink on phones instead of forcing a horizontal scroll. */
+  min-width: 0;
+  /* normal width. */
+  width: 11rem;
+  /* space inside the box: 0.35rem top/bottom, 0.6rem left/right. */
+  padding: 0.35rem 0.6rem;
+  /* a thin gray border. */
+  border: 1px solid var(--border);
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* uses the same font as the text around it (boxes normally use their own). */
+  font: inherit;
+}
+
+/* red border when setCustomValidity() has marked the field invalid.
+   I used :user-invalid (not :invalid) because it waits until the player has
+   actually touched the field, so an empty box isn't red before they've typed anything. */
+#player-name:user-invalid {
+  /* red border. */
+  border-color: var(--error);
+}
+
+/* error messages (under the name form and under the game bar). */
+.form-error {
+  /* I give it a full row under the form so a long message doesn't squeeze the input. */
+  flex-basis: 100%;
+  /* lines up on the right, under the name box. */
+  text-align: right;
+  /* red. */
+  color: var(--error);
+  /* small text. */
+  font-size: 0.8rem;
+}
+
+/* an error message with no text in it (:empty). */
+.form-error:empty {
+  /* takes up no space at all. */
+  display: none;
+}
+
+/* BUTTONS */
+/* every button with the "btn" class... */
+.btn,
+/* ...and the name form's Save button. */
+#name-form button {
+  /* space inside the button. */
+  padding: 0.4rem 0.9rem;
+  /* thin gray border. */
+  border: 1px solid var(--border);
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* near-black text. */
+  color: var(--text);
+  /* uses the page's font. */
+  font: inherit;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+  /* semi-bold. */
+  font-weight: 600;
+  /* shows the pointing-hand cursor. */
+  cursor: pointer;
+  /* fades color changes over 0.1 seconds instead of switching instantly. */
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+/* those buttons under the mouse... */
+.btn:hover,
+/* ...including the Save button. */
+#name-form button:hover {
+  /* white background. */
+  background-color: #ffffff;
+  /* blue border. */
+  border-color: var(--link);
+}
+
+/* main action: solid blue (Start New Game). */
+.btn-primary {
+  /* blue background. */
+  background-color: var(--link);
+  /* blue border. */
+  border-color: var(--link);
+  /* white text. */
+  color: #ffffff;
+}
+
+/* the main button under the mouse. */
+.btn-primary:hover {
+  /* lighter blue background. */
+  background-color: var(--link-hover);
+  /* lighter blue border. */
+  border-color: var(--link-hover);
+}
+
+/* Give Up: red text and border. */
+.btn-danger {
+  /* red text. */
+  color: var(--error);
+}
+
+/* Give Up under the mouse. */
+.btn-danger:hover {
+  /* red border. */
+  border-color: var(--error);
+}
+
+/* GAME BAR (sticky) */
+/* the bar with the game controls. */
+.game-bar {
+  /* stays at the top of the screen while the article scrolls underneath. */
+  position: sticky;
+  /* sticks at 0px from the top. */
+  top: 0;
+  /* stacks above the article (higher z-index = in front). */
+  z-index: 10;
+  /* space above and below. */
+  padding: 0.6rem 0;
+  /* gray line on top. */
+  border-top: 1px solid var(--border);
+  /* gray line on the bottom. */
+  border-bottom: 1px solid var(--border);
+  /* solid white, so the article doesn't show through when scrolling under it. */
+  background-color: var(--bg);
+}
+
+/* the row of controls inside the bar. */
+.game-bar-row {
+  /* puts the controls in a row. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* lets them wrap onto more lines on small screens. */
+  flex-wrap: wrap;
+  /* 0.75rem between rows, 1.5rem between items. */
+  gap: 0.75rem 1.5rem;
+}
+
+/* "Racing to" and "Steps". */
+.stat {
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* the bold value inside a stat (the target name, the step number). */
+.stat strong {
+  /* a little space after the label. */
+  margin-left: 0.3rem;
+  /* near-black. */
+  color: var(--text);
+}
+
+/* the target's name in the game bar. */
+#target-title {
+  /* blue. */
+  color: var(--link);
+}
+
+/* target picker: "Target  ( ) Cat  ( ) Custom [______]  [Start New Game]" in one row. */
+.target-form {
+  /* puts the choices and the Start button in a row. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* lets them wrap. */
+  flex-wrap: wrap;
+  /* space between them. */
+  gap: 0.75rem;
+}
+
+/* the group of target choices (a <fieldset>). */
+.target-choice {
+  /* puts "Target", the two radios, and the box in a row. */
+  display: flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* lets them wrap. */
+  flex-wrap: wrap;
+  /* space between them. */
+  gap: 0.6rem;
+  /* removes the fieldset's default outer spacing... */
+  margin: 0;
+  /* ...its default inner spacing... */
+  padding: 0;
+  /* ...and its default border. */
+  border: 0;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+}
+
+/* the word "Target". */
+.target-label {
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* each radio button's label ("Cat", "Custom"). */
+.target-choice label {
+  /* keeps the radio and its word together in a small row. */
+  display: inline-flex;
+  /* centers them vertically. */
+  align-items: center;
+  /* a small gap between the circle and the word. */
+  gap: 0.25rem;
+  /* pointing-hand cursor (clicking the word picks the radio). */
+  cursor: pointer;
+}
+
+/* the custom target text box. */
+#custom-target {
+  /* can shrink on small screens. */
+  min-width: 0;
+  /* normal width. */
+  width: 10rem;
+  /* space inside the box. */
+  padding: 0.3rem 0.5rem;
+  /* thin gray border. */
+  border: 1px solid var(--border);
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* uses the page's font. */
+  font: inherit;
+}
+
+/* the custom target box while it's switched off (Cat is picked). */
+#custom-target:disabled {
+  /* light gray background. */
+  background-color: var(--bg-subtle);
+  /* gray text. */
+  color: var(--text-muted);
+}
+
+/* the custom target box after an invalid entry. */
+#custom-target:user-invalid {
+  /* red border. */
+  border-color: var(--error);
+}
+
+/* the custom target error under the game bar. */
+.target-error {
+  /* a little space above it. */
+  margin-top: 0.4rem;
+  /* lines up on the left (overrides .form-error's right alignment). */
+  text-align: left;
+}
+
+/* hidden on screen but screen readers still read it (I use it for the fieldset's legend). */
+.sr-only {
+  /* takes it out of the normal layout... */
+  position: absolute;
+  /* ...shrinks it to 1px wide... */
+  width: 1px;
+  /* ...and 1px tall... */
+  height: 1px;
+  /* ...with no inner space... */
+  padding: 0;
+  /* ...pulls it 1px off its spot... */
+  margin: -1px;
+  /* ...hides anything that sticks out... */
+  overflow: hidden;
+  /* ...clips it to nothing... */
+  clip: rect(0, 0, 0, 0);
+  /* ...keeps its text on one line... */
+  white-space: nowrap;
+  /* ...and removes any border. */
+  border: 0;
+}
+
+/* the status message under the game bar. */
+#status-message {
+  /* a little space above it. */
+  margin-top: 0.4rem;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+}
+
+/* the status message when it has no text. */
+#status-message:empty {
+  /* takes up no space. */
+  display: none;
+}
+
+/* blue for info messages (status-info is set by updateStatus() in render.js). */
+.status-info { color: var(--link); }
+/* green and semi-bold for success messages and hints. */
+.status-success { color: var(--success); font-weight: 600; }
+/* red for errors. */
+.status-error { color: var(--error); }
+
+/* PAGE LAYOUT: article | side panel */
+/* the two-column area under the game bar. */
+.layout {
+  /* CSS grid: places children in columns. */
+  display: grid;
+  /* article takes the remaining space (1fr, allowed to shrink to 0); the side panel is 300px. */
+  grid-template-columns: minmax(0, 1fr) 300px;
+  /* space between the columns. */
+  gap: 2.5rem;
+  /* space above the columns. */
+  margin-top: 1.5rem;
+}
+
+/* stacks the columns on tablets and phones (@media applies the rules inside only on screens 900px wide or less). */
+@media (max-width: 900px) {
+  /* the two-column area... */
+  .layout {
+    /* ...becomes a single column. */
+    grid-template-columns: 1fr;
+  }
+}
+
+/* rules for phones (600px wide or less). */
+@media (max-width: 600px) {
+  /* the page... */
+  body {
+    /* ...gets smaller edges. */
+    padding: 0 1rem 2rem;
+  }
+
+  /* on phones the game bar wraps onto a bunch of lines; pinned to the top it would
+     cover too much of the article, so I let it scroll away like the rest of the page. */
+  .game-bar {
+    /* normal positioning (not sticky). */
+    position: static;
+  }
+}
+
+/* ARTICLE HEADER */
+.article-title {
+  /* no default outer spacing. */
+  margin: 0;
+  /* a little space between the title and its underline. */
+  padding-bottom: 0.15rem;
+  /* gray line under the title, like Wikipedia. */
+  border-bottom: 1px solid var(--border);
+  /* serif font. */
+  font-family: var(--font-serif);
+  /* large text. */
+  font-size: 2rem;
+  /* not bold (headings are bold by default). */
+  font-weight: normal;
+  /* line spacing. */
+  line-height: 1.3;
+}
+
+/* "From Wikipedia, the free encyclopedia". */
+.article-tagline {
+  /* space above and below (top, sides, bottom). */
+  margin: 0.4rem 0 0.2rem;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* "(Redirected from Cats)". */
+.redirect-note {
+  /* space below only. */
+  margin: 0 0 0.5rem;
+  /* small text. */
+  font-size: 0.85rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* victory / gave up banner above the article. */
+.banner {
+  /* space above and below. */
+  margin: 1rem 0;
+  /* space inside. */
+  padding: 0.75rem 1rem;
+  /* a 1px border (its color comes from banner-success or banner-info below). */
+  border: 1px solid;
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* semi-bold text. */
+  font-weight: 600;
+}
+
+/* the banner while it has the hidden attribute... */
+.banner[hidden] {
+  /* ...stays hidden (otherwise the display rules above could show it). */
+  display: none;
+}
+
+/* the green victory banner. */
+.banner-success {
+  /* green border. */
+  border-color: var(--success);
+  /* pale green background. */
+  background-color: var(--success-bg);
+  /* green text. */
+  color: var(--success);
+}
+
+/* the orange "you gave up" banner. */
+.banner-info {
+  /* orange border. */
+  border-color: var(--warning);
+  /* pale orange background. */
+  background-color: var(--warning-bg);
+  /* orange text. */
+  color: var(--warning);
+}
+
+/* RABBIT HOLE PORTRAITS (end-of-game card) */
+/* the end-screen section. */
+.portraits {
+  /* space above, and more space below before the article. */
+  margin: 1.5rem 0 2.5rem;
+}
+
+/* the end-screen section while hidden... */
+.portraits[hidden] {
+  /* ...stays hidden. */
+  display: none;
+}
+
+/* "Your Rabbit Hole Portrait" heading. */
+.portraits-title {
+  /* no default outer spacing. */
+  margin: 0;
+  /* a little space above the underline. */
+  padding-bottom: 0.1em;
+  /* gray underline. */
+  border-bottom: 1px solid var(--border);
+  /* serif font. */
+  font-family: var(--font-serif);
+  /* large text. */
+  font-size: 1.5rem;
+  /* not bold. */
+  font-weight: normal;
+}
+
+/* the short explanation under the heading. */
+.portraits-intro {
+  /* space above and below. */
+  margin: 0.5rem 0 1rem;
+  /* slightly smaller text. */
+  font-size: 0.9rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* any portrait card (a <figure>). */
+.portrait-card {
+  /* removes the figure's default outer spacing. */
+  margin: 0;
+}
+
+/* the end-screen card: one big portrait. */
+.portrait-main {
+  /* 300px wide... */
+  width: 300px;
+  /* ...but never wider than the space available (phones). */
+  max-width: 100%;
+}
+
+/* the animated canvas inside a card. */
+.portrait-card canvas {
+  /* removes the small gap under inline elements. */
+  display: block;
+  /* the picture always fills the card's width (height keeps the same proportions);
+     I use !important to override the size portraits.js sets right on the canvas. */
+  width: 100% !important;
+  /* height keeps the picture's proportions. */
+  height: auto !important;
+  /* light gray border. */
+  border: 1px solid var(--border-light);
+  /* a very soft shadow (x offset, y offset, blur, color with 8% opacity). */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* the end-screen card is always the player's own run, so I give it a blue frame. */
+.portrait-main canvas {
+  /* blue border. */
+  border-color: var(--link);
+  /* a 2px blue "shadow" with no blur, which looks like a thicker frame. */
+  box-shadow: 0 0 0 2px var(--link);
+}
+
+/* the caption under a card. */
+.portrait-card figcaption {
+  /* flexbox... */
+  display: flex;
+  /* ...stacking the name, route, steps, list, and button vertically... */
+  flex-direction: column;
+  /* ...lined up on the left. */
+  align-items: flex-start;
+  /* small space between them. */
+  gap: 0.2rem;
+  /* space between the picture and the caption. */
+  padding-top: 0.5rem;
+  /* small text. */
+  font-size: 0.85rem;
+}
+
+/* "from Kitten → Cat". */
+.portrait-route {
+  /* small text. */
+  font-size: 0.85rem;
+  /* long article titles can break anywhere instead of overflowing. */
+  overflow-wrap: anywhere;
+}
+
+/* "4 steps:". */
+.portrait-detail {
+  /* gray. */
+  color: var(--text-muted);
+  /* small text. */
+  font-size: 0.8rem;
+  /* long text can break anywhere. */
+  overflow-wrap: anywhere;
+}
+
+/* step-by-step list under a portrait: one numbered line per click. */
+.step-list {
+  /* small space above and below. */
+  margin: 0.1rem 0 0.3rem;
+  /* room on the left for the numbers. */
+  padding-left: 1.4rem;
+  /* small text. */
+  font-size: 0.8rem;
+  /* comfortable line spacing. */
+  line-height: 1.45;
+  /* near-black. */
+  color: var(--text);
+  /* lines up on the left. */
+  text-align: left;
+  /* long article titles can break anywhere. */
+  overflow-wrap: anywhere;
+}
+
+/* the step list while hidden (a run with no steps)... */
+.step-list[hidden] {
+  /* ...stays hidden. */
+  display: none;
+}
+
+/* in the overlay, a long list scrolls inside the card instead of making it taller than the screen. */
+.lightbox .step-list {
+  /* uses the card's full width. */
+  align-self: stretch;
+  /* at most 9rem tall... */
+  max-height: 9rem;
+  /* ...with a scrollbar when it's longer. */
+  overflow-y: auto;
+}
+
+/* small buttons (Download GIF). */
+.btn-small {
+  /* a little space above. */
+  margin-top: 0.3rem;
+  /* less space inside than a normal button. */
+  padding: 0.25rem 0.6rem;
+  /* smaller text. */
+  font-size: 0.8rem;
+}
+
+/* any button while switched off (e.g. "Making GIF..."). */
+.btn:disabled {
+  /* faded to 60%. */
+  opacity: 0.6;
+  /* the "busy" cursor. */
+  cursor: wait;
+}
+
+/* ARTICLE CONTENT
+   I wrote these rules to style the HTML that comes from Wikipedia (headings,
+   paragraphs, infoboxes, pictures, tables, lists). */
+/* the container the article goes into. */
+.article-body {
+  /* space above. */
+  margin-top: 1rem;
+  /* very wide tables scroll inside the article instead of stretching the page. */
+  overflow-x: auto;
+  /* very long words break only if they can't fit at all. */
+  overflow-wrap: break-word;
+}
+
+/* paragraphs in the article (a space between selectors means "inside"). */
+.article-body p {
+  /* space above and below (em = relative to this text's size). */
+  margin: 0.5em 0 1em;
+}
+
+/* section headings: serif with a rule underneath, like Wikipedia. */
+.article-body h2 {
+  /* space above and below. */
+  margin: 1em 0 0.25em;
+  /* a little space above the underline. */
+  padding-bottom: 0.1em;
+  /* gray underline. */
+  border-bottom: 1px solid var(--border);
+  /* serif font. */
+  font-family: var(--font-serif);
+  /* 1.5× the article text size. */
+  font-size: 1.5em;
+  /* not bold. */
+  font-weight: normal;
+  /* line spacing. */
+  line-height: 1.375;
+}
+
+/* subsection headings. */
+.article-body h3 {
+  /* space above and below. */
+  margin: 0.8em 0 0.2em;
+  /* 1.2× the article text size. */
+  font-size: 1.2em;
+  /* bold. */
+  font-weight: bold;
+}
+
+/* smaller headings: h4... */
+.article-body h4,
+/* ...h5... */
+.article-body h5,
+/* ...and h6. */
+.article-body h6 {
+  /* space above and below. */
+  margin: 0.6em 0 0.2em;
+  /* same size as the article text. */
+  font-size: 1em;
+  /* bold. */
+  font-weight: bold;
+}
+
+/* bullet lists... */
+.article-body ul,
+/* ...and numbered lists in the article. */
+.article-body ol {
+  /* space above, below, and 1.6em on the left for the bullets/numbers. */
+  margin: 0.3em 0 0.8em 1.6em;
+  /* no extra inner space. */
+  padding: 0;
+}
+
+/* each list item. */
+.article-body li {
+  /* a little space between items. */
+  margin-bottom: 0.1em;
+}
+
+/* definitions in definition lists (often used for indented text). */
+.article-body dl dd {
+  /* indents them. */
+  margin-left: 1.6em;
+}
+
+/* quotations. */
+.article-body blockquote {
+  /* space above and below. */
+  margin: 1em 0;
+  /* space on the sides. */
+  padding: 0 1.6em;
+  /* a gray bar on the left. */
+  border-left: 3px solid var(--border-light);
+}
+
+/* "This article is about..." notes at the top. */
+.article-body .hatnote {
+  /* space below. */
+  margin-bottom: 0.5em;
+  /* indented. */
+  padding-left: 1.6em;
+  /* italic. */
+  font-style: italic;
+}
+
+/* pictures never overflow the column. */
+.article-body img {
+  /* never wider than their container. */
+  max-width: 100%;
+  /* height shrinks with the width to keep proportions. */
+  height: auto;
+  /* lines up with the middle of nearby text. */
+  vertical-align: middle;
+}
+
+/* game links: the blue in-text links. */
+.wiki-link {
+  /* blue. */
+  color: var(--link);
+}
+
+/* the target's own link, if it's in the article: green (two classes together = both must match). */
+.wiki-link.is-target {
+  /* green. */
+  color: var(--success);
+  /* semi-bold. */
+  font-weight: 600;
+}
+
+/* hint: the link straight to the target. */
+.wiki-link.hint-direct {
+  /* a little space on each side. */
+  padding: 0 0.15em;
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* pale green background. */
+  background-color: var(--success-bg);
+  /* green outline. */
+  outline: 2px solid var(--success);
+  /* semi-bold. */
+  font-weight: 600;
+}
+
+/* hint: links one step away from the target. */
+.wiki-link.hint-gateway {
+  /* a little space on each side. */
+  padding: 0 0.15em;
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* pale orange background. */
+  background-color: var(--warning-bg);
+  /* orange outline. */
+  outline: 2px solid var(--warning);
+  /* semi-bold. */
+  font-weight: 600;
+}
+
+/* infobox: the summary box floated to the right of the opening paragraphs. */
+.article-body .infobox {
+  /* moves to the right edge, with text wrapping around its left side. */
+  float: right;
+  /* starts below any other right-floated box. */
+  clear: right;
+  /* 22 times the text size wide. */
+  width: 22em;
+  /* space around it (more on the left, next to the text). */
+  margin: 0.5em 0 1em 1.4em;
+  /* a little space inside. */
+  padding: 0.2em;
+  /* gray border. */
+  border: 1px solid var(--border);
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* text at 88% size. */
+  font-size: 88%;
+  /* line spacing. */
+  line-height: 1.5;
+  /* space between the table's cells. */
+  border-spacing: 3px;
+}
+
+/* infobox heading cells... */
+.article-body .infobox th,
+/* ...and data cells. */
+.article-body .infobox td {
+  /* space inside each cell. */
+  padding: 0.2em 0.4em;
+  /* text starts at the top of the cell. */
+  vertical-align: top;
+  /* lines up on the left. */
+  text-align: left;
+}
+
+/* the infobox's title row... */
+.article-body .infobox-above,
+/* ...or caption. */
+.article-body .infobox caption {
+  /* 125% size. */
+  font-size: 125%;
+  /* bold. */
+  font-weight: bold;
+  /* centered. */
+  text-align: center;
+}
+
+/* the infobox's main image... */
+.article-body .infobox-image,
+/* ...and its caption. */
+.article-body .infobox-caption {
+  /* centered. */
+  text-align: center;
+}
+
+/* pictures with captions (newer Wikipedia HTML uses <figure>). */
+.article-body figure {
+  /* acts like a table, so it shrinks to fit the picture and the caption sits under it. */
+  display: table;
+  /* space around it (more on the left, next to the text). */
+  margin: 0.5em 0 1.3em 1.4em;
+  /* a small frame inside the border. */
+  padding: 3px;
+  /* light gray border. */
+  border: 1px solid var(--border-light);
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* moves to the right edge, with text wrapping around it. */
+  float: right;
+  /* starts below any other right-floated box. */
+  clear: right;
+}
+
+/* pictures Wikipedia places on the left. */
+.article-body figure.mw-halign-left {
+  /* moves to the left edge instead. */
+  float: left;
+  /* starts below any other left-floated box. */
+  clear: left;
+  /* space around it (more on the right, next to the text). */
+  margin: 0.5em 1.4em 1.3em 0;
+}
+
+/* pictures placed in the center... */
+.article-body figure.mw-halign-center,
+/* ...or with no placement. */
+.article-body figure.mw-halign-none {
+  /* doesn't float (text doesn't wrap around it). */
+  float: none;
+  /* centered, with space above and below. */
+  margin: 0.5em auto 1.3em;
+}
+
+/* frameless pictures have no border or caption box ([typeof~=...] matches Wikipedia's picture-type attribute). */
+.article-body figure[typeof~='mw:File/Frameless'],
+/* plain pictures, too. */
+.article-body figure[typeof~='mw:File'] {
+  /* no border. */
+  border: none;
+  /* no background. */
+  background: none;
+}
+
+/* picture captions. */
+.article-body figcaption {
+  /* acts like a table caption... */
+  display: table-caption;
+  /* ...placed under the picture. */
+  caption-side: bottom;
+  /* space inside. */
+  padding: 0.3em 0.4em 0.4em;
+  /* light gray border... */
+  border: 1px solid var(--border-light);
+  /* ...except on top (it joins the picture's frame). */
+  border-top: 0;
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* text at 88% size. */
+  font-size: 88%;
+  /* line spacing. */
+  line-height: 1.4;
+}
+
+/* older Wikipedia picture markup (several pictures in one box), placed on the right... */
+.article-body .thumb.tright,
+/* ...(another name Wikipedia uses for the same thing). */
+.article-body .thumb.floatright {
+  /* floats to the right. */
+  float: right;
+  /* below other right-floated boxes. */
+  clear: right;
+  /* space around it. */
+  margin: 0.5em 0 1.3em 1.4em;
+}
+
+/* the same, placed on the left... */
+.article-body .thumb.tleft,
+/* ...(other name). */
+.article-body .thumb.floatleft {
+  /* floats to the left. */
+  float: left;
+  /* below other left-floated boxes. */
+  clear: left;
+  /* space around it. */
+  margin: 0.5em 1.4em 1.3em 0;
+}
+
+/* the frame inside those older picture boxes. */
+.article-body .thumbinner {
+  /* a small frame inside the border. */
+  padding: 3px;
+  /* light gray border. */
+  border: 1px solid var(--border-light);
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* text at 94% size. */
+  font-size: 94%;
+  /* centered. */
+  text-align: center;
+  /* cuts off anything that sticks out. */
+  overflow: hidden;
+}
+
+/* captions in those older picture boxes. */
+.article-body .thumbcaption {
+  /* space inside. */
+  padding: 0.3em;
+  /* text at 94% size. */
+  font-size: 94%;
+  /* lines up on the left. */
+  text-align: left;
+  /* line spacing. */
+  line-height: 1.4;
+}
+
+/* galleries: a wrapping row of pictures. */
+.article-body ul.gallery {
+  /* puts the pictures in a row. */
+  display: flex;
+  /* wraps onto more rows. */
+  flex-wrap: wrap;
+  /* space between pictures. */
+  gap: 0.5em;
+  /* no indent (overrides the list indent above). */
+  margin-left: 0;
+  /* no bullets. */
+  list-style: none;
+}
+
+/* gallery captions. */
+.article-body .gallerytext {
+  /* text at 88% size. */
+  font-size: 88%;
+}
+
+/* data tables. */
+.article-body table.wikitable {
+  /* space above and below. */
+  margin: 1em 0;
+  /* gray outer border. */
+  border: 1px solid var(--border);
+  /* neighboring cell borders merge into single lines. */
+  border-collapse: collapse;
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+  /* slightly smaller text. */
+  font-size: 0.9em;
+}
+
+/* data table heading cells... */
+.article-body table.wikitable th,
+/* ...and data cells. */
+.article-body table.wikitable td {
+  /* space inside each cell. */
+  padding: 0.2em 0.4em;
+  /* gray border around each cell. */
+  border: 1px solid var(--border);
+}
+
+/* data table heading cells. */
+.article-body table.wikitable th {
+  /* light gray background. */
+  background-color: var(--bg-header);
+  /* centered. */
+  text-align: center;
+}
+
+/* stuff Wikipedia hides by default or that doesn't work outside Wikipedia, so I hide it too:
+   collapsed sections' contents... */
+.article-body .mw-collapsed .mw-collapsible-content,
+/* ...portal boxes... */
+.article-body .noprint.portal,
+/* ...and anything Wikipedia marked with an inline style="display:none". */
+.article-body [style*='display:none'] {
+  /* hidden. */
+  display: none;
+}
+
+/* phones and tablets: boxes and pictures stop floating and take the full width (screens 720px or less). */
+@media (max-width: 720px) {
+  /* infoboxes... */
+  .article-body .infobox,
+  /* ...pictures... */
+  .article-body figure,
+  /* ...and older picture boxes... */
+  .article-body .thumb {
+    /* ...stop floating (!important beats the styles some articles bring with them)... */
+    float: none !important;
+    /* ...use their natural width... */
+    width: auto !important;
+    /* ...and get space only above and below. */
+    margin: 1em 0 !important;
+  }
+}
+
+/* the credit line under the article. */
+.attribution {
+  /* starts below any floated pictures or infoboxes. */
+  clear: both;
+  /* lots of space above. */
+  margin-top: 2.5rem;
+  /* space between the line above and the text. */
+  padding-top: 0.75rem;
+  /* light gray line above. */
+  border-top: 1px solid var(--border-light);
+  /* small text. */
+  font-size: 0.8rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* SIDE PANEL */
+/* each sidebar section (Your Path, players, leaderboard, portraits). */
+.panel {
+  /* space below each one. */
+  margin-bottom: 1.75rem;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+}
+
+/* small headings with a rule, like Wikipedia's side menus. */
+.panel-title {
+  /* space below only. */
+  margin: 0 0 0.5rem;
+  /* space above the underline. */
+  padding-bottom: 0.3rem;
+  /* light gray underline. */
+  border-bottom: 1px solid var(--border-light);
+  /* sans-serif font. */
+  font-family: var(--font-sans);
+  /* small text. */
+  font-size: 0.8rem;
+  /* bold. */
+  font-weight: 700;
+  /* slightly more space between letters. */
+  letter-spacing: 0.02em;
+  /* gray. */
+  color: var(--text-muted);
+  /* ALL CAPITALS (the HTML text stays normal). */
+  text-transform: uppercase;
+}
+
+/* the "Your Path" list. */
+#trail-list {
+  /* no outer spacing. */
+  margin: 0;
+  /* room on the left for the numbers. */
+  padding-left: 1.4rem;
+}
+
+/* each article in "Your Path". */
+#trail-list li {
+  /* a little space between items. */
+  margin-bottom: 0.15rem;
+}
+
+/* the article you're on right now (the last item in the list). */
+#trail-list li:last-child {
+  /* semi-bold. */
+  font-weight: 600;
+}
+
+/* "Your Path" when empty: ::before adds generated text in front of the (empty) list. */
+#trail-list:empty::before {
+  /* the text to show. */
+  content: 'Start a game to see your path.';
+  /* cancels the list's left padding so the text lines up with the heading. */
+  margin-left: -1.4rem;
+  /* gray. */
+  color: var(--text-muted);
+  /* italic. */
+  font-style: italic;
+}
+
+/* the "Down the Rabbit Hole Now" list. */
+#players-list {
+  /* no outer spacing. */
+  margin: 0;
+  /* no indent. */
+  padding: 0;
+  /* no bullets (each player has a colored dot instead). */
+  list-style: none;
+}
+
+/* each player in that list. */
+#players-list li {
+  /* space between players. */
+  margin-bottom: 0.35rem;
+  /* long article titles can break anywhere. */
+  overflow-wrap: anywhere;
+}
+
+/* colored dot matching each player's playhtml color (and their cursor). */
+.player-dot {
+  /* sits in the line of text but can have a width and height. */
+  display: inline-block;
+  /* small... */
+  width: 0.6rem;
+  /* ...square... */
+  height: 0.6rem;
+  /* ...with space before the name... */
+  margin-right: 0.4rem;
+  /* ...rounded into a circle. */
+  border-radius: 50%;
+}
+
+/* " reading "Kitten"" after a player's name. */
+.player-article {
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* OTHER PLAYERS' PORTRAITS (sidebar thumbnails) */
+/* three small portraits per row. */
+.thumb-grid {
+  /* CSS grid. */
+  display: grid;
+  /* three equal columns (1fr = one share of the space). */
+  grid-template-columns: repeat(3, 1fr);
+  /* space between thumbnails. */
+  gap: 0.5rem;
+}
+
+/* I made each thumbnail a button so it works with the keyboard too. */
+.thumb {
+  /* fills its grid cell. */
+  display: block;
+  /* no space inside (the picture fills the button). */
+  padding: 0;
+  /* light gray border. */
+  border: 1px solid var(--border-light);
+  /* no button background. */
+  background: none;
+  /* the magnifying-glass cursor (clicking opens it larger). */
+  cursor: zoom-in;
+  /* animates the border color and the lift below over 0.1 seconds. */
+  transition: border-color 0.1s ease, transform 0.1s ease;
+}
+
+/* a thumbnail under the mouse. */
+.thumb:hover {
+  /* blue border. */
+  border-color: var(--link);
+  /* lifts up by 1px. */
+  transform: translateY(-1px);
+}
+
+/* the animated canvas fills the button's width and keeps its proportions. */
+.thumb canvas {
+  /* removes the small gap under inline elements. */
+  display: block;
+  /* fills the button's width (overrides the size set in portraits.js). */
+  width: 100% !important;
+  /* height keeps the proportions. */
+  height: auto !important;
+}
+
+/* "No portraits from other players yet." inside the grid. */
+.thumb-grid .empty-row {
+  /* spans all three columns (from the first grid line to the last). */
+  grid-column: 1 / -1;
+  /* no outer spacing. */
+  margin: 0;
+}
+
+/* PORTRAIT OVERLAY (<dialog>) */
+/* the overlay box itself. */
+.lightbox {
+  /* no default inner spacing (the inner card adds its own). */
+  padding: 0;
+  /* gray border. */
+  border: 1px solid var(--border);
+  /* rounded corners. */
+  border-radius: 4px;
+  /* white background. */
+  background-color: var(--bg);
+  /* near-black text. */
+  color: var(--text);
+  /* a large soft shadow so it looks raised above the page. */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* the dimmed page behind the overlay (::backdrop is drawn behind a modal <dialog>). */
+.lightbox::backdrop {
+  /* dark gray at 60% opacity. */
+  background-color: rgba(32, 33, 34, 0.6);
+}
+
+/* the white card inside the overlay. */
+.lightbox-inner {
+  /* lets the × button be positioned relative to this card. */
+  position: relative;
+  /* flexbox... */
+  display: flex;
+  /* ...stacking everything vertically... */
+  flex-direction: column;
+  /* ...centered. */
+  align-items: center;
+  /* space between the parts. */
+  gap: 0.6rem;
+  /* 340px wide... */
+  width: 340px;
+  /* ...but never wider than the screen minus 2rem (calc does math; 100vw = the screen's width). */
+  max-width: calc(100vw - 2rem);
+  /* space inside. */
+  padding: 1.25rem;
+}
+
+/* the × close button. */
+.lightbox-close {
+  /* placed at an exact spot inside the card... */
+  position: absolute;
+  /* ...near the top... */
+  top: 0.3rem;
+  /* ...and near the right edge. */
+  right: 0.5rem;
+  /* no border. */
+  border: none;
+  /* no background. */
+  background: none;
+  /* gray. */
+  color: var(--text-muted);
+  /* large. */
+  font-size: 1.6rem;
+  /* no extra space above or below. */
+  line-height: 1;
+  /* pointing-hand cursor. */
+  cursor: pointer;
+}
+
+/* the × under the mouse. */
+.lightbox-close:hover {
+  /* darker. */
+  color: var(--text);
+}
+
+/* the portrait in the overlay. */
+.lightbox-stage canvas {
+  /* removes the small gap under inline elements. */
+  display: block;
+  /* 300px wide... */
+  width: 300px !important;
+  /* ...but never wider than the card. */
+  max-width: 100%;
+  /* height keeps the proportions. */
+  height: auto !important;
+  /* light gray border. */
+  border: 1px solid var(--border-light);
+}
+
+/* the caption under the overlay's portrait. */
+.lightbox-caption {
+  /* uses the card's full width, so the step list below the name can line up on the left. */
+  align-self: stretch;
+  /* flexbox... */
+  display: flex;
+  /* ...stacked vertically... */
+  flex-direction: column;
+  /* ...centered. */
+  align-items: center;
+  /* tiny space between lines. */
+  gap: 0.1rem;
+  /* centered text. */
+  text-align: center;
+  /* slightly smaller text. */
+  font-size: 0.9rem;
+}
+
+/* the Prev / counter / Next row. */
+.lightbox-controls {
+  /* in a row. */
+  display: flex;
+  /* centered vertically. */
+  align-items: center;
+  /* space between them. */
+  gap: 1rem;
+}
+
+/* the "2 / 7" counter. */
+.lightbox-counter {
+  /* always at least this wide, so the buttons don't shift as the numbers change. */
+  min-width: 3.5rem;
+  /* centered. */
+  text-align: center;
+  /* small text. */
+  font-size: 0.85rem;
+  /* gray. */
+  color: var(--text-muted);
+}
+
+/* LEADERBOARD DATA GRID */
+/* the leaderboard table. */
+.data-grid {
+  /* fills the sidebar's width. */
+  width: 100%;
+  /* gray outer border. */
+  border: 1px solid var(--border);
+  /* neighboring cell borders merge into single lines. */
+  border-collapse: collapse;
+  /* small text. */
+  font-size: 0.8rem;
+}
+
+/* heading cells... */
+.data-grid th,
+/* ...and data cells. */
+.data-grid td {
+  /* space inside each cell. */
+  padding: 0.3rem 0.4rem;
+  /* light gray border around each cell. */
+  border: 1px solid var(--border-light);
+  /* lines up on the left. */
+  text-align: left;
+  /* only breaks a word if it can't fit at all. */
+  overflow-wrap: break-word;
+}
+
+/* heading cells. */
+.data-grid th {
+  /* light gray background. */
+  background-color: var(--bg-header);
+}
+
+/* striped rows make the table easier to read (:nth-child(even) = rows 2, 4, 6, ...). */
+.data-grid tbody tr:nth-child(even) {
+  /* very light gray background. */
+  background-color: var(--bg-subtle);
+}
+
+/* placeholder messages ("Loading scores...", "No wins yet."). */
+.empty-row {
+  /* gray. */
+  color: var(--text-muted);
+  /* italic. */
+  font-style: italic;
+}
+
+/* CURSOR LAYER (playhtml)
+   playhtml draws other players' cursors where they are on THEIR screen.
+   a cursor from a wide desktop window would make a phone page scroll
+   sideways, so I put the cursors in their own full-page layer that clips them. */
+/* the layer playhtml draws cursors into. */
+#cursor-layer {
+  /* placed over the page... */
+  position: absolute;
+  /* ...stretched to all four edges of the whole document (inset: 0 = top, right, bottom, left all 0). */
+  inset: 0;
+  /* hides cursors that are past the edge of this screen. */
+  overflow: hidden;
+  /* clicks pass through the layer to the links underneath. */
+  pointer-events: none;
+  /* in front of almost everything. */
+  z-index: 999;
+}
+
+/* LIVE TRAILS (faint lines behind other players' cursors)
+   I fixed it to the screen, just under the cursors, and it ignores clicks. */
+/* the live-trails canvas. */
+#live-trails {
+  /* fixed to the screen (doesn't scroll with the page)... */
+  position: fixed;
+  /* ...stretched to all four edges of the screen... */
+  inset: 0;
+  /* ...full width... */
+  width: 100%;
+  /* ...full height. */
+  height: 100%;
+  /* clicks pass through. */
+  pointer-events: none;
+  /* just behind the cursors (999). */
+  z-index: 998;
+}
+
+/* TOASTS (another player won) */
+/* the container pop-ups appear in. */
+#toasts {
+  /* pinned to the bottom-right corner, above everything else. */
+  position: fixed;
+  /* 1rem from the right edge... */
+  right: 1rem;
+  /* ...1rem from the bottom... */
+  bottom: 1rem;
+  /* ...and 1rem from the left (so long messages wrap on phones). */
+  left: 1rem;
+  /* in front of everything. */
+  z-index: 1000;
+  /* flexbox... */
+  display: flex;
+  /* ...stacking pop-ups vertically... */
+  flex-direction: column;
+  /* ...lined up on the right. */
+  align-items: flex-end;
+  /* space between pop-ups. */
+  gap: 0.5rem;
+  /* clicks pass through the empty container to the page below. */
+  pointer-events: none;
+}
+
+/* each pop-up. */
+.toast {
+  /* no wider than 360px. */
+  max-width: 360px;
+  /* space inside. */
+  padding: 0.75rem 1rem;
+  /* slightly rounded corners. */
+  border-radius: 2px;
+  /* near-black background. */
+  background-color: var(--text);
+  /* white text. */
+  color: #ffffff;
+  /* slightly smaller text. */
+  font-size: 0.875rem;
+  /* a soft shadow. */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  /* plays the "toast-in" animation below over 0.25 seconds. */
+  animation: toast-in 0.25s ease;
+}
+
+/* the "toast-in" animation: @keyframes describes how an element changes over time. */
+@keyframes toast-in {
+  /* it starts invisible and 0.5rem lower... */
+  from { opacity: 0; transform: translateY(0.5rem); }
+  /* ...and ends fully visible in its normal place (so it fades and slides up). */
+  to { opacity: 1; transform: translateY(0); }
+}

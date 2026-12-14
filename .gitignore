@@ -1,0 +1,6 @@
+# Dependencies installed by npm (recreate with `npm install`)
+node_modules/
+# Production build output (recreate with `npm run build`)
+dist/
+# OS / editor clutter
+.DS_Store
